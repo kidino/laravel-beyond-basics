@@ -1,0 +1,30 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            <a href="{{ route('dashboard') }}">{{ __('Admin') }}</a> ⟫ <a href="{{ route('admin.roles.index') }}">{{ __('Roles') }}</a> ⟫ {{ __('Add Role') }}
+        </h2>
+    </x-slot>
+
+    <div class="py-12">
+        <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900">
+                    <form method="POST" action="{{ route('admin.roles.store') }}">
+                        @csrf
+                        <div class="mb-4">
+                            <label class="block font-medium mb-1" for="name">{{ __('Role Name') }}</label>
+                            <input type="text" name="name" id="name" class="input input-bordered w-full" value="{{ old('name') }}" required>
+                            @error('name')
+                                <div class="text-red-500 text-sm mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="flex justify-end">
+                            <a href="{{ route('admin.roles.index') }}" class="btn btn-secondary mr-2">{{ __('Cancel') }}</a>
+                            <button type="submit" class="btn btn-primary">{{ __('Add Role') }}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</x-app-layout>
