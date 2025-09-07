@@ -8,12 +8,12 @@ class UserPolicy
 {
     public function viewAny(User $authUser): bool
     {
-        return $authUser->hasRole('Admin') || $authUser->hasRole('manager');
+        return $authUser->hasRole('Admin') || $authUser->hasRole('Manager');
     }
 
     public function view(User $authUser, User $user): bool
     {
-        return $authUser->hasRole('Admin') || $authUser->hasRole('manager');
+        return $authUser->hasRole('Admin') || $authUser->hasRole('Manager');
     }
 
     public function create(User $authUser): bool
@@ -26,6 +26,7 @@ class UserPolicy
         if ($authUser->hasRole('Admin')) {
             return true;
         }
+
         return $authUser->hasRole('user') && $authUser->id === $user->id;
     }
 

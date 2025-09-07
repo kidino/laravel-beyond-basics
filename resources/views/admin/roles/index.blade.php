@@ -14,11 +14,17 @@
                             {{ __('Add Role') }}
                         </a>
                     </div>
+
+                    @if(session('success'))
+                        <div class="alert alert-success mb-4">{{ session('success') }}</div>
+                    @endif
+
                     <table class="table w-full border">
                         <thead>
                             <tr class="bg-gray-200">
                                 <th>{{ __('ID') }}</th>
                                 <th>{{ __('Name') }}</th>
+                                <th>{{ __('Permissions') }}</th>
                                 <th>{{ __('Actions') }}</th>
                             </tr>
                         </thead>
@@ -28,9 +34,18 @@
                                     <td>{{ $role->id }}</td>
                                     <td>{{ $role->name }}</td>
                                     <td>
-                                        <a href="{{ route('admin.roles.edit', $role->id) }}" class="btn btn-sm btn-primary">
-                                            {{ __('Edit') }}
-                                        </a>
+                                        @if($role->permissions->count() > 0)
+                                            <div class="flex flex-wrap gap-1">
+                                                @foreach ($role->permissions as $permission)
+                                                    <span class="badge badge-outline badge-sm">{{ $permission->name }}</span>
+                                                @endforeach
+                                            </div>
+                                        @else
+                                            <span class="text-gray-400">No permissions</span>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        <a href="{{ route('admin.roles.edit', $role->id) }}" class="btn btn-sm btn-primary">{{ __('Edit') }}</a>
                                         <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST" class="inline">
                                             @csrf
                                             @method('DELETE')

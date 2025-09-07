@@ -79,7 +79,32 @@ $this->authorize('delete', $user);
 
 ---
 
-## 6. Example: Restricting User Deletion to Admins
+## 6. Applying Policies in Routes
+
+You can enforce policies directly in your route definitions using the `can` middleware. This is useful for protecting routes at the HTTP layer, ensuring only authorized users can access certain endpoints.
+
+### Example: Protecting a Resource Route
+
+```php
+Route::resource('users', UserController::class)->middleware('can:viewAny,App\\Models\\User');
+```
+
+This will ensure that only users who pass the `viewAny` policy for the `User` model can access any of the resource routes.
+
+### Example: Protecting a Single Route
+
+```php
+Route::get('users/{user}/edit', [UserController::class, 'edit'])
+    ->middleware('can:update,user');
+```
+
+This will call the `update` policy method for the given user before allowing access to the route.
+
+You can use the `can` middleware for any policy method, passing the model or resource as the second argument.
+
+---
+
+## 7. Example: Restricting User Deletion to Admins
 
 Update your `UserPolicy` and UserController to restrict deletion:
 
@@ -94,7 +119,7 @@ Now, only users with the admin role can delete other users.
 
 ---
 
-## 7. Summary
+## 8. Summary
 
 - Policies centralize authorization logic for models.
 - Use policies to restrict actions based on roles or ownership.
