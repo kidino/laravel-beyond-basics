@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\DiscordController;
 use App\Http\Controllers\Chinook\AlbumsController;
 use App\Http\Controllers\Chinook\ArtistsController;
 use App\Http\Controllers\Chinook\CustomersController;
@@ -23,6 +24,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    
+    // Discord Integration Routes
+    Route::prefix('auth/discord')->name('discord.')->group(function () {
+        Route::get('/', [DiscordController::class, 'redirect'])->name('redirect');
+        Route::get('/callback', [DiscordController::class, 'callback'])->name('callback');
+        Route::delete('/unlink', [DiscordController::class, 'unlink'])->name('unlink');
+    });
 });
 
 Route::middleware('auth')->prefix('chinook')->name('chinook.')->group(function () {

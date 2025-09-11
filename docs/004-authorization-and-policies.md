@@ -65,16 +65,23 @@ You can use your existing role relationship and helper methods here.
 
 ## 5. Using Policies in Controllers and Views
 
-You can authorize actions in controllers using the `authorize` method or `can` helper:
+
+You can authorize actions in controllers using the `$request->user()->can()` or `$request->user()->cannot()` methods (Laravel 12+):
 
 ```php
 // In a controller method
-$this->authorize('delete', $user);
+if ($request->user()->cannot('delete', $user)) {
+    abort(403);
+}
 
-// In a Blade view
-@if (auth()->user()->can('delete', $user))
+// In a Blade view, you can use the @can and @cannot directives directly:
+@can('delete', $user)
     <button>Delete</button>
-@endif
+@endcan
+
+@cannot('delete', $user)
+    <span>You do not have permission to delete this user.</span>
+@endcannot
 ```
 
 ---
@@ -106,13 +113,16 @@ You can use the `can` middleware for any policy method, passing the model or res
 
 ## 7. Example: Restricting User Deletion to Admins
 
+
 Update your `UserPolicy` and UserController to restrict deletion:
 
 - In `UserPolicy`, ensure only admins can delete users.
-- In the UserController's `destroy` method, add:
+- In the UserController's `destroy` method, use:
 
 ```php
-$this->authorize('delete', $user);
+if ($request->user()->cannot('delete', $user)) {
+    abort(403);
+}
 ```
 
 Now, only users with the admin role can delete other users.

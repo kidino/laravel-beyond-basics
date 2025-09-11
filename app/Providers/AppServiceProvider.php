@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use SocialiteProviders\Manager\SocialiteWasCalled;
+use App\Listeners\ConfigureSocialiteDiscord;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +21,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Register Socialite Discord provider
+        $this->app['events']->listen(
+            SocialiteWasCalled::class,
+            ConfigureSocialiteDiscord::class
+        );
     }
 }

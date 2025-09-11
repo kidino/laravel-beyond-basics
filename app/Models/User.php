@@ -22,6 +22,11 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'discord_user_id',
+        'discord_username',
+        'discord_avatar',
+        'discord_private_channel_id',
+        'discord_linked_at',
     ];
 
     /**
@@ -44,8 +49,66 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'discord_linked_at' => 'datetime',
         ];
     }
 
-    // ...existing code...
+    /**
+     * Check if user has linked Discord account
+     */
+    public function hasDiscordLinked(): bool
+    {
+        return !is_null($this->discord_user_id);
+    }
+
+    /**
+     * Get Discord avatar URL
+     */
+    public function getDiscordAvatarUrl(): ?string
+    {
+        if (!$this->discord_user_id || !$this->discord_avatar) {
+            return null;
+        }
+
+        // Check if discord_avatar is already a full URL
+        if (str_starts_with($this->discord_avatar, 'http')) {
+            return $this->discord_avatar;
+        }
+
+        // If it's just a hash, construct the URL
+        return "https://cdn.discordapp.com/avatars/{$this->discord_user_id}/{$this->discord_avatar}.png";
+    }
+
+    /**
+     * Link Discord account
+     */
+    public function linkDiscord(string $discordUserId, string $username, ?string $avatar = null, ?string $privateChannelId = null): void
+    {
+        $this->update([
+            'discord_user_id' => $discordUserId,
+            'discord_username' => $username,
+            'discord_avatar' => $avatar,
+            'discord_private_channel_id' => $privateChannelId,
+            'discord_linked_at' => now(),
+        ]);
+    }
+
+    /**
+     * Unlink Discord account
+     */
+    public function unlinkDiscord(): void
+    {
+        $this->update([
+            'discord_user_id' => null,
+            'discord_username' => null,
+            'discord_avatar' => null,
+            'discord_private_channel_id' => null,
+            'discord_linked_at' => null,
+        ]);
+    }
+
+    public function routeNotificationForDiscord()
+    {
+        return $this->discord_user_id;
+    }
 }

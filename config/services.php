@@ -30,5 +30,10 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
-
+    'discord' => [
+        'token' => 'MTQxNTIxNjE5MTE1NjM5MTk0OQ.Gq5SzD.j2LAAfFi3O5zZLGlrZq5YjZt2ybd72UyeHROIQ',
+        'client_id' => env('DISCORD_CLIENT_ID'),
+        'client_secret' => env('DISCORD_CLIENT_SECRET'),
+        'redirect' => env('DISCORD_REDIRECT_URI'),
+    ],
 ];
