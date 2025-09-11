@@ -31,7 +31,7 @@ return [
         ],
     ],
     'discord' => [
-        'token' => 'MTQxNTIxNjE5MTE1NjM5MTk0OQ.Gq5SzD.j2LAAfFi3O5zZLGlrZq5YjZt2ybd72UyeHROIQ',
+        'token' =>  env('DISCORD_TOKEN'),
         'client_id' => env('DISCORD_CLIENT_ID'),
         'client_secret' => env('DISCORD_CLIENT_SECRET'),
         'redirect' => env('DISCORD_REDIRECT_URI'),
