@@ -393,7 +393,7 @@ public function boot(): void
     
     User::observe(UserObserver::class);
 }
-
+```
 ---
 
 ## Part 7: testing Discord Notifications
