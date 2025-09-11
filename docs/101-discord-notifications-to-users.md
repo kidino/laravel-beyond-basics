@@ -260,7 +260,12 @@ class User extends Authenticatable
      */
     public function routeNotificationForDiscord(): ?string
     {
-        return $this->discord_user_id;
+        if($this->discord_private_channel_id === null) {
+            $userId = $this->discord_user_id;
+            $this->discord_private_channel_id = app(Discord::class)->getPrivateChannel($userId);
+            $this->save();
+        }
+        return $this->discord_private_channel_id;
     }
 
     // ...other existing Discord methods...
